@@ -49,6 +49,12 @@ _: {
         public_ip = "NOT-SET";
       };
     };
+
+    eris = {
+      zsh = {
+        fcp-enabled = true;
+      };
+    };
   };
 
   # per user level config
@@ -67,6 +73,19 @@ _: {
           name = "Prashant Rahul";
           email = "me@prashantrahul.com";
           signingkey = "6C3E91A8D7F0386D"; # gpg --list-secret-keys --keyid-format=long
+        };
+      };
+    };
+
+    rei = {
+      sshPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINZuigEioFE0iAeM3C3S5UjO3AjrqjLIyZUzdlk/+GTn p-rahul@ti.com";
+
+      # git
+      git = {
+        user = {
+          name = "Prashant Rahul";
+          email = "p-rahul@ti.com";
+          signingkey = "321A66A0D1660623"; # gpg --list-secret-keys --keyid-format=long
         };
       };
     };

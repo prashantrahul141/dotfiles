@@ -12,6 +12,10 @@
         font = "monospace:size=11";
       };
 
+      csd = {
+        preferred = "none";
+      };
+
       bell = {
         system = "no";
       };

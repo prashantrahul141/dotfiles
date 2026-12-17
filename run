@@ -60,6 +60,8 @@ home_switch()
 {
     run "rm -f /home/$1/.gtkrc-2.0"
     run "rm -f /home/$1/.config/fontconfig/conf.d/10-hm-fonts.conf"
+    run "rm -f /home/$1/.config/gtk-3.0/settings.ini"
+    run "rm -f /home/rei/.config/gtk-4.0/settings.ini"
     run "home-manager switch --flake .#$1 --impure"
     exit 0
 }
@@ -89,6 +91,9 @@ case $option in
         user=$2
         case $user in
             "prashant")
+                home_switch "$user"
+                ;;
+            "rei")
                 home_switch "$user"
                 ;;
             *)

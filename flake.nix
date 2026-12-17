@@ -74,6 +74,25 @@
         ];
       };
 
+      homeConfigurations."rei" = home-manager.lib.homeManagerConfiguration {
+        pkgs = import nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+          overlays = [ nixgl.overlay ];
+        };
+
+        extraSpecialArgs = {
+          inherit inputs conf;
+          hostname = "eris";
+          system = "x86_64-linux";
+        };
+
+        modules = [
+          inputs.stylix.homeModules.stylix
+          ./home/rei/home.nix
+        ];
+      };
+
       nixosConfigurations = {
         thorfinn = nixpkgs.lib.nixosSystem {
           specialArgs = {
